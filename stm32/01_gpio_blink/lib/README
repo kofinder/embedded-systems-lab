@@ -1,0 +1,148 @@
+# Project-Specific Libraries
+
+## Overview
+
+This directory contains reusable, project-specific libraries for firmware developed with the **PlatformIO embedded development ecosystem**.
+
+Each library should encapsulate a specific responsibility, such as hardware abstraction, peripheral communication, sensor integration, or shared application logic.
+
+PlatformIO compiles applicable library source files and links the resulting object code into the firmware executable.
+
+## Directory Structure
+
+Organize each library within its own dedicated directory.
+
+```text
+lib/
+├── README.md
+├── GpioDriver/
+│   ├── include/
+│   │   └── GpioDriver.hpp
+│   ├── src/
+│   │   └── GpioDriver.cpp
+│   ├── examples/
+│   └── library.json
+└── SensorDriver/
+    ├── SensorDriver.hpp
+    └── SensorDriver.cpp
+```
+
+The `GpioDriver` and `SensorDriver` directories are illustrative examples, not libraries included with this project.
+
+## Library Design Guidelines
+
+- **Single responsibility:** Each library should have a clearly defined purpose.
+- **Modularity:** Separate public interfaces from implementation details.
+- **Reusability:** Minimize unnecessary dependencies on application-specific code.
+- **Maintainability:** Use consistent naming conventions and document public APIs.
+- **Testability:** Design components so their behavior can be verified independently.
+- **Hardware compatibility:** Document any dependencies on a specific MCU, board, or framework.
+
+## Creating a Library
+
+For example, a custom GPIO library can provide a reusable interface for controlling output pins.
+
+**Header — `GpioDriver.hpp`**
+
+```cpp
+#pragma once
+
+#include "stm32f4xx_hal.h"
+
+class GpioDriver {
+public:
+    GpioDriver(GPIO_TypeDef* port, uint16_t pin);
+
+    void setHigh();
+    void setLow();
+    void toggle();
+
+private:
+    GPIO_TypeDef* port_;
+    uint16_t pin_;
+};
+```
+
+**Implementation — `GpioDriver.cpp`**
+
+```cpp
+#include "GpioDriver.hpp"
+
+GpioDriver::GpioDriver(
+    GPIO_TypeDef* port,
+    uint16_t pin
+) : port_(port), pin_(pin) {}
+
+void GpioDriver::setHigh() {
+    HAL_GPIO_WritePin(port_, pin_, GPIO_PIN_SET);
+}
+
+void GpioDriver::setLow() {
+    HAL_GPIO_WritePin(port_, pin_, GPIO_PIN_RESET);
+}
+
+void GpioDriver::toggle() {
+    HAL_GPIO_TogglePin(port_, pin_);
+}
+```
+
+This example assumes the application has already enabled the relevant GPIO peripheral clock and configured the pin as an output.
+
+## Using Libraries in Application Code
+
+Application source files can include public library headers and use the provided interfaces.
+
+```cpp
+#include "stm32f4xx_hal.h"
+#include "GpioDriver.hpp"
+
+int main() {
+    HAL_Init();
+
+    __HAL_RCC_GPIOG_CLK_ENABLE();
+
+    GPIO_InitTypeDef gpio = {};
+    gpio.Pin = GPIO_PIN_13;
+    gpio.Mode = GPIO_MODE_OUTPUT_PP;
+    gpio.Pull = GPIO_NOPULL;
+    gpio.Speed = GPIO_SPEED_FREQ_LOW;
+
+    HAL_GPIO_Init(GPIOG, &gpio);
+
+    GpioDriver greenLed(GPIOG, GPIO_PIN_13);
+
+    greenLed.setHigh();
+
+    while (true) {
+        // Main application loop
+    }
+}
+```
+
+The application is responsible for hardware initialization before using the GPIO driver.
+
+## Library Dependency Management
+
+PlatformIO provides a **Library Dependency Finder (LDF)** that scans project source code for library dependencies.
+
+It identifies applicable libraries and includes them in the build process based on the configured dependency resolution settings.
+
+Projects can also declare additional external libraries through the `lib_deps` setting in `platformio.ini`.
+
+```
+
+Validate library changes by compiling the project and testing their behavior on the target hardware.
+
+## References
+
+- [PlatformIO Documentation](https://docs.platformio.org/)
+- [PlatformIO Library Configuration](https://docs.platformio.org/page/librarymanager/config.html)
+- [PlatformIO Library Dependency Finder](https://docs.platformio.org/page/librarymanager/ldf.html)
+
+---
+
+**Project:** Embedded Systems Lab  
+**Platform:** STM32 / PlatformIO  
+**Primary Language:** C++  
+**Framework:** STM32Cube HAL
+
