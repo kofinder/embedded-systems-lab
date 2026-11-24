@@ -1,0 +1,218 @@
+{
+  "course": "Isaac Sim 6.2 \u2014 30 project course",
+  "count": 30,
+  "minimum_python": "3.10",
+  "primary_sim_version": "6.2.0",
+  "projects": [
+    {
+      "number": 1,
+      "id": "01_usd_primitives",
+      "title": "USD primitives and meters",
+      "track": "offline",
+      "goal": "Generate an ASCII USD stage with a cube and sphere."
+    },
+    {
+      "number": 2,
+      "id": "02_scene_layout",
+      "title": "Scene layout and object inventory",
+      "track": "offline",
+      "goal": "Build a simple workstation scene as USD and JSON metadata."
+    },
+    {
+      "number": 3,
+      "id": "03_frame_transforms",
+      "title": "Robot coordinate frames",
+      "track": "offline",
+      "goal": "Compose simple 2D rigid transforms and inspect world coordinates."
+    },
+    {
+      "number": 4,
+      "id": "04_camera_projection",
+      "title": "Camera pinhole projection",
+      "track": "offline",
+      "goal": "Project 3D points into image pixels using camera intrinsics."
+    },
+    {
+      "number": 5,
+      "id": "05_quintic_trajectory",
+      "title": "Smooth robot joint trajectory",
+      "track": "offline",
+      "goal": "Generate position and velocity for a zero-velocity-endpoint quintic trajectory."
+    },
+    {
+      "number": 6,
+      "id": "06_differential_drive",
+      "title": "Differential-drive odometry",
+      "track": "offline",
+      "goal": "Integrate two wheel commands into an estimated mobile-robot path."
+    },
+    {
+      "number": 7,
+      "id": "07_domain_randomization",
+      "title": "Domain randomization manifests",
+      "track": "offline",
+      "goal": "Generate reproducible randomized training-scene parameters."
+    },
+    {
+      "number": 8,
+      "id": "08_joint_safety",
+      "title": "Joint command safety supervisor",
+      "track": "offline",
+      "goal": "Reject nonfinite values and clamp joint positions, speeds, and torques."
+    },
+    {
+      "number": 9,
+      "id": "09_vla_dataset",
+      "title": "VLA observation/action dataset",
+      "track": "offline",
+      "goal": "Create a small JSONL demonstration dataset with explicit units and action schema."
+    },
+    {
+      "number": 10,
+      "id": "10_cpp_action_bridge",
+      "title": "Python-to-C++ robot command boundary",
+      "track": "offline",
+      "goal": "Use an explicitly validated command file as a C++ controller input."
+    },
+    {
+      "number": 11,
+      "id": "11_hello_world",
+      "title": "Isaac Sim startup and USD stage",
+      "track": "isaacsim",
+      "goal": "Start the app, create a USD stage, add a cube and export it."
+    },
+    {
+      "number": 12,
+      "id": "12_geometry_gallery",
+      "title": "USD geometry gallery",
+      "track": "isaacsim",
+      "goal": "Create cubes, spheres, cylinders and capsules."
+    },
+    {
+      "number": 13,
+      "id": "13_nested_transforms",
+      "title": "Nested USD Xforms",
+      "track": "isaacsim",
+      "goal": "Parent a sensor frame and payload under a robot base."
+    },
+    {
+      "number": 14,
+      "id": "14_preview_materials",
+      "title": "USD Preview Surface materials",
+      "track": "isaacsim",
+      "goal": "Build and bind a shader graph using UsdShade."
+    },
+    {
+      "number": 15,
+      "id": "15_lights",
+      "title": "Physical light types",
+      "track": "isaacsim",
+      "goal": "Create a distant light and two spherical fill lights."
+    },
+    {
+      "number": 16,
+      "id": "16_rigid_body_fall",
+      "title": "Rigid body and gravity",
+      "track": "isaacsim",
+      "goal": "Drop a cube onto a static collision floor."
+    },
+    {
+      "number": 17,
+      "id": "17_mass_comparison",
+      "title": "Mass and inertial response",
+      "track": "isaacsim",
+      "goal": "Create objects with different mass values and run the same scene."
+    },
+    {
+      "number": 18,
+      "id": "18_collision_obstacles",
+      "title": "Static collision obstacles",
+      "track": "isaacsim",
+      "goal": "Place a stack of blocks over a fixed platform."
+    },
+    {
+      "number": 19,
+      "id": "19_revolute_joint",
+      "title": "Revolute physics joint",
+      "track": "isaacsim",
+      "goal": "Attach a rotating link to a fixed anchor using UsdPhysics.RevoluteJoint."
+    },
+    {
+      "number": 20,
+      "id": "20_prismatic_joint",
+      "title": "Prismatic physics joint",
+      "track": "isaacsim",
+      "goal": "Add a linear joint between an anchor and a sliding body."
+    },
+    {
+      "number": 21,
+      "id": "21_fixed_joint",
+      "title": "Fixed joint assembly",
+      "track": "isaacsim",
+      "goal": "Build two linked rigid parts using a fixed constraint."
+    },
+    {
+      "number": 22,
+      "id": "22_camera_rig",
+      "title": "RGB camera USD prims",
+      "track": "isaacsim",
+      "goal": "Configure focal length and clipping range on two virtual cameras."
+    },
+    {
+      "number": 23,
+      "id": "23_sensor_mount",
+      "title": "Sensor extrinsics and mounting",
+      "track": "isaacsim",
+      "goal": "Parent a camera to a robot body to represent extrinsic calibration."
+    },
+    {
+      "number": 24,
+      "id": "24_semantic_metadata",
+      "title": "Semantic annotations as metadata",
+      "track": "isaacsim",
+      "goal": "Store object class metadata in a USD prim for downstream pipelines."
+    },
+    {
+      "number": 25,
+      "id": "25_usd_references",
+      "title": "USD external references",
+      "track": "isaacsim",
+      "goal": "Generate a reusable prop USD asset and reference it into a new stage."
+    },
+    {
+      "number": 26,
+      "id": "26_franka_robot",
+      "title": "Franka robot from NVIDIA assets",
+      "track": "isaacsim",
+      "goal": "Reference the official Franka Panda asset and pose its articulation."
+    },
+    {
+      "number": 27,
+      "id": "27_humanoid_layout",
+      "title": "Humanoid USD layout prototype",
+      "track": "isaacsim",
+      "goal": "Build a visual-only humanoid skeleton from hierarchical USD primitives."
+    },
+    {
+      "number": 28,
+      "id": "28_ros2_status",
+      "title": "ROS 2 status messages from Isaac Sim",
+      "track": "isaacsim",
+      "goal": "Publish a ROS 2 std_msgs/String heartbeat while stepping the simulator."
+    },
+    {
+      "number": 29,
+      "id": "29_replicator_rgb",
+      "title": "Replicator synthetic RGB dataset",
+      "track": "isaacsim",
+      "goal": "Capture three RGB frames and tight 2D boxes using NVIDIA Replicator."
+    },
+    {
+      "number": 30,
+      "id": "30_vla_task_pipeline",
+      "title": "End-to-end simulated language-to-action task",
+      "track": "isaacsim",
+      "goal": "Use a deterministic instruction parser and position command to move a robot proxy."
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+cmake_minimum_required(VERSION 3.20)
+project(vla_cpp_action_controller LANGUAGES CXX)
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+add_executable(vla_cpp_action_controller main.cpp)
+target_compile_options(vla_cpp_action_controller PRIVATE -Wall -Wextra -Wpedantic)

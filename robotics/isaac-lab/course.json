@@ -1,0 +1,242 @@
+[
+  {
+    "number": 1,
+    "slug": "mdp_transitions",
+    "name": "Markov Decision Processes",
+    "goal": "Represent states, actions, rewards and transition probabilities.",
+    "kind": "python",
+    "path": "projects/01_mdp_transitions"
+  },
+  {
+    "number": 2,
+    "slug": "cartpole_dynamics",
+    "name": "Cartpole dynamics",
+    "goal": "Numerically integrate a physical cartpole model with gravity.",
+    "kind": "python",
+    "path": "projects/02_cartpole_dynamics"
+  },
+  {
+    "number": 3,
+    "slug": "pd_joint_control",
+    "name": "PD joint controller",
+    "goal": "Control a one-degree-of-freedom simulated robot motor.",
+    "kind": "python",
+    "path": "projects/03_pd_joint_control"
+  },
+  {
+    "number": 4,
+    "slug": "reward_design",
+    "name": "Reward engineering",
+    "goal": "Compose robot task rewards from tracking error, effort and smoothness.",
+    "kind": "python",
+    "path": "projects/04_reward_design"
+  },
+  {
+    "number": 5,
+    "slug": "episode_lifecycle",
+    "name": "Episode resets and termination",
+    "goal": "Distinguish failure terminal states from time-limit truncation.",
+    "kind": "python",
+    "path": "projects/05_episode_lifecycle"
+  },
+  {
+    "number": 6,
+    "slug": "gaussian_exploration",
+    "name": "Gaussian action exploration",
+    "goal": "Sample continuous actions and clip them to actuator limits.",
+    "kind": "python",
+    "path": "projects/06_gaussian_exploration"
+  },
+  {
+    "number": 7,
+    "slug": "discounted_returns",
+    "name": "Monte Carlo returns",
+    "goal": "Compute time-discounted reward-to-go for trajectories.",
+    "kind": "python",
+    "path": "projects/07_discounted_returns"
+  },
+  {
+    "number": 8,
+    "slug": "q_learning",
+    "name": "Tabular Q-learning",
+    "goal": "Train a simple navigation policy without deep learning.",
+    "kind": "python",
+    "path": "projects/08_q_learning"
+  },
+  {
+    "number": 9,
+    "slug": "running_normalization",
+    "name": "Online observation normalization",
+    "goal": "Apply Welford running mean and variance for RL observations.",
+    "kind": "python",
+    "path": "projects/09_running_normalization"
+  },
+  {
+    "number": 10,
+    "slug": "domain_randomization",
+    "name": "Domain randomization",
+    "goal": "Generate reproducible variations of friction, mass and motor gain.",
+    "kind": "python",
+    "path": "projects/10_domain_randomization"
+  },
+  {
+    "number": 11,
+    "slug": "curriculum_learning",
+    "name": "Curriculum learning",
+    "goal": "Increase task difficulty based on measured success.",
+    "kind": "python",
+    "path": "projects/11_curriculum_learning"
+  },
+  {
+    "number": 12,
+    "slug": "parallel_envs",
+    "name": "Batched environment simulation",
+    "goal": "Step many independent environments and compute mean rewards.",
+    "kind": "python",
+    "path": "projects/12_parallel_envs"
+  },
+  {
+    "number": 13,
+    "slug": "ppo_clip_objective",
+    "name": "PPO clipping",
+    "goal": "Calculate surrogate objectives and show why PPO limits overly large policy updates.",
+    "kind": "python",
+    "path": "projects/13_ppo_clip_objective"
+  },
+  {
+    "number": 14,
+    "slug": "gae_advantages",
+    "name": "Generalized Advantage Estimation",
+    "goal": "Compute bootstrapped advantages for policy-gradient training.",
+    "kind": "python",
+    "path": "projects/14_gae_advantages"
+  },
+  {
+    "number": 15,
+    "slug": "rollout_buffer",
+    "name": "RL rollout collection",
+    "goal": "Store transitions with action, observation, reward and terminal flags.",
+    "kind": "python",
+    "path": "projects/15_rollout_buffer"
+  },
+  {
+    "number": 16,
+    "slug": "behavior_cloning",
+    "name": "Behavior cloning",
+    "goal": "Fit a linear policy to expert demonstrations using gradient descent.",
+    "kind": "python",
+    "path": "projects/16_behavior_cloning"
+  },
+  {
+    "number": 17,
+    "slug": "reinforce_policy_gradient",
+    "name": "REINFORCE policy gradient",
+    "goal": "Train a tiny stochastic policy with episodic Monte Carlo gradient updates.",
+    "kind": "python",
+    "path": "projects/17_reinforce_policy_gradient"
+  },
+  {
+    "number": 18,
+    "slug": "policy_evaluation",
+    "name": "Policy evaluation and baselines",
+    "goal": "Compare policy success, average rewards and action violations.",
+    "kind": "python",
+    "path": "projects/18_policy_evaluation"
+  },
+  {
+    "number": 19,
+    "slug": "cpp_joint_safety",
+    "name": "C++ action safety controller",
+    "goal": "Bound torque and position actions before they reach a robot interface.",
+    "kind": "cpp",
+    "path": "projects/19_cpp_joint_safety"
+  },
+  {
+    "number": 20,
+    "slug": "cpp_policy_inference",
+    "name": "C++ linear policy inference",
+    "goal": "Load a learned policy from a text file and infer an action with bounds.",
+    "kind": "cpp",
+    "path": "projects/20_cpp_policy_inference"
+  },
+  {
+    "number": 21,
+    "slug": "discover_tasks",
+    "name": "Isaac Lab task registry",
+    "goal": "List installed tasks and supported physics/rendering presets.",
+    "kind": "shell",
+    "path": "projects/21_discover_tasks"
+  },
+  {
+    "number": 22,
+    "slug": "zero_action_cartpole",
+    "name": "Cartpole zero-action baseline",
+    "goal": "Observe passive dynamics before training a policy.",
+    "kind": "shell",
+    "path": "projects/22_zero_action_cartpole"
+  },
+  {
+    "number": 23,
+    "slug": "random_action_cartpole",
+    "name": "Cartpole random-action baseline",
+    "goal": "Exercise the observation/action pipeline with a random controller.",
+    "kind": "shell",
+    "path": "projects/23_random_action_cartpole"
+  },
+  {
+    "number": 24,
+    "slug": "train_cartpole",
+    "name": "PPO training via RSL-RL",
+    "goal": "Train Cartpole with a small, bounded training job.",
+    "kind": "shell",
+    "path": "projects/24_train_cartpole"
+  },
+  {
+    "number": 25,
+    "slug": "play_checkpoint",
+    "name": "Replay a learned policy",
+    "goal": "Load the latest RSL-RL Cartpole checkpoint and visualize it.",
+    "kind": "shell",
+    "path": "projects/25_play_checkpoint"
+  },
+  {
+    "number": 26,
+    "slug": "benchmark_runtime",
+    "name": "Runtime benchmarking",
+    "goal": "Measure the simulator throughput at a small environment count.",
+    "kind": "shell",
+    "path": "projects/26_benchmark_runtime"
+  },
+  {
+    "number": 27,
+    "slug": "camera_observations",
+    "name": "Newton camera observations",
+    "goal": "Run a camera-enabled Cartpole task with RGB sensor rendering.",
+    "kind": "shell",
+    "path": "projects/27_camera_observations"
+  },
+  {
+    "number": 28,
+    "slug": "humanoid_zero_agent",
+    "name": "Humanoid dynamics smoke test",
+    "goal": "Discover a supported humanoid task and step it without an RL policy.",
+    "kind": "shell",
+    "path": "projects/28_humanoid_zero_agent"
+  },
+  {
+    "number": 29,
+    "slug": "generate_custom_task",
+    "name": "Generate an external Isaac Lab project",
+    "goal": "Use NVIDIA\u2019s official task-template generator instead of copying internal framework classes.",
+    "kind": "shell",
+    "path": "projects/29_generate_custom_task"
+  },
+  {
+    "number": 30,
+    "slug": "cloud_isaac_sim_backend",
+    "name": "Isaac Lab with full Isaac Sim (cloud)",
+    "goal": "Run the same task with Isaac Sim PhysX on a compatible RTX workstation.",
+    "kind": "shell",
+    "path": "projects/30_cloud_isaac_sim_backend"
+  }
+]
