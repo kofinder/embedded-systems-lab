@@ -1,0 +1,6 @@
+{
+  "model_id": "anybotics_anymal_b",
+  "scene": "",
+  "reference_lesson": "03_joint_control",
+  "upstream": "https://github.com/google-deepmind/mujoco_menagerie.git"
+}

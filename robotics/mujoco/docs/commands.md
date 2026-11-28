@@ -43,3 +43,16 @@ make analyze LESSON=03_joint_control MODE=pid RESULTS_DIR=artifacts/03_joint_con
 ```
 
 `make clean` preserves results. `make analyze` returns a nonzero status for failed acceptance tests. Review the individual checks rather than treating every failure as a broken application.
+
+## Menagerie
+
+- `make menagerie-setup`: clone or reuse upstream models.
+- `make menagerie-version`: print checkout commit.
+- `make menagerie-list`: list gallery model IDs.
+- `make menagerie-projects`: create missing gallery projects.
+- `make menagerie-scenes PROJECT=...`: list XML variants.
+- `make model-path PROJECT=...`: show resolved scene.
+- `make inspect PROJECT=...`: compile/load model and print inventory.
+- `make new PROJECT=experiment MODEL_ID=unitree_go2 TEMPLATE=03_joint_control`: scaffold a fresh project.
+
+See [Menagerie integration](menagerie.md).

@@ -10,3 +10,6 @@ CMakeUserPresets.json
 *.pyc
 .venv/
 *.mjb
+
+/third_party/mujoco_menagerie/
+/third_party/.menagerie-*/

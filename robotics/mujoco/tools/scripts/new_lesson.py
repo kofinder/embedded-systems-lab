@@ -3,17 +3,26 @@
 import re
 import shutil
 import sys
+from menagerie import CATALOG, create
 from pathlib import Path
 
 root, kind, name, template = Path(sys.argv[1]), *sys.argv[2:]
 valid = r'[A-Za-z0-9][A-Za-z0-9_-]*'
 if kind not in ('lessons', 'projects') or not all(re.fullmatch(valid, v) for v in (name, template)):
     sys.exit('Use names beginning with a letter or digit, followed by letters, digits, _ or -')
+if kind == 'projects' and name in CATALOG:
+    try:
+        create(name, name, template)
+    except (OSError, ValueError) as exc:
+        sys.exit(str(exc))
+    sys.exit(0)
 choices = [root / group / template for group in ('lessons', 'projects')]
 choices = [p for p in choices if (p / 'lesson.mk').is_file()]
 if len(choices) != 1:
     sys.exit(f'Template missing or ambiguous: {template}')
 src, dst = choices[0], root / kind / name
+if (src/'menagerie.json').exists():
+    sys.exit('Use make new PROJECT=... MODEL_ID=... to scaffold another Menagerie project')
 if dst.exists():
     sys.exit(f'Refusing to overwrite existing directory: {dst}')
 shutil.copytree(src, dst, ignore=shutil.ignore_patterns('results', 'output', 'build', '__pycache__', '.git'))

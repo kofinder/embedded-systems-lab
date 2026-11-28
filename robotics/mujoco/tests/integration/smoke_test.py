@@ -9,7 +9,7 @@ import tempfile
 source = Path(__file__).resolve().parents[2]
 with tempfile.TemporaryDirectory(prefix='robotics-smoke-') as tmp:
     root = Path(tmp) / 'workspace'
-    shutil.copytree(source, root, ignore=shutil.ignore_patterns('build', 'artifacts', '__pycache__', '.git'))
+    shutil.copytree(source, root, ignore=shutil.ignore_patterns('build', 'artifacts', '__pycache__', '.git', 'third_party'))
     env = dict(os.environ)
     for key in ('MUJOCO_HOME','MUJOCO_PKG','MUJOCO_PYTHON','MAKEFLAGS','MFLAGS','MAKEOVERRIDES','LESSON','PROJECT','MODE','PROFILE','OUTPUT','MODEL','RESULTS_DIR','PLOTJUGGLER','MUJOCO_STUDIO'):
         env.pop(key, None)

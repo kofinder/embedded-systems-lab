@@ -11,7 +11,13 @@ if [[ ! "$lesson" =~ ^(lessons|projects)/[a-zA-Z0-9][a-zA-Z0-9_-]*$ || ! -f "$ro
 fi
 project="$root/$lesson"
 build="$root/build/$lesson"
-case "$model" in /*) ;; *) model="$project/$model" ;; esac
+if [[ "$model" == @menagerie ]]; then
+    if [[ "$action" != build && "$action" != clean && "$action" != plot ]]; then
+        model=$(python3 "$root/tools/scripts/menagerie.py" resolve "$project")
+    fi
+else
+    case "$model" in /*) ;; *) model="$project/$model" ;; esac
+fi
 case "$action" in
     clean) rm -rf -- "$build"; exit ;;
     plot)
@@ -25,13 +31,14 @@ case "$action" in
         fi
         [[ -n "$pj" ]] || { echo 'PlotJuggler not found. Set PLOTJUGGLER=/absolute/path/to/executable.' >&2; exit 1; }
         exec "$pj" -d "$csv" ;;
-    build|run|studio|check) ;;
+    build|run|studio|check|model-path) ;;
     *) echo "Unknown action: $action" >&2; exit 2 ;;
 esac
 if [[ "$action" != build && ! -f "$model" ]]; then
     echo "Missing model: $model" >&2; exit 1
 fi
 case "$action" in
+    model-path) printf '%s\n' "$model"; exit ;;
     studio)
         studio=${MUJOCO_STUDIO:-}
         if [[ -z "$studio" ]]; then

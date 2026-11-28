@@ -29,6 +29,12 @@ MODE ?=
 PROFILE ?= generic
 TEMPLATE ?= 03_joint_control
 MODEL ?= models/robot.xml
+MENAGERIE_DIR ?= $(WORKSPACE)/third_party/mujoco_menagerie
+MENAGERIE_REF ?=
+MENAGERIE_SCENE ?=
+MODEL_ID ?=
+export MENAGERIE_DIR MENAGERIE_REF MENAGERIE_SCENE
+MENAGERIE_TOOL := $(WORKSPACE)/tools/scripts/menagerie.py
 -include $(PROJECT_DIR)/lesson.mk
 OUTPUT ?= $(if $(MODE),$(MODE),simulation).csv
 CSV_FILE := $(abspath $(RESULTS_DIR))/$(OUTPUT)
@@ -65,13 +71,36 @@ list:
 	  for f in "$(WORKSPACE)/$$group"/*/lesson.mk; do [[ ! -f "$$f" ]] || printf '  %s\n' "$$(basename "$$(dirname "$$f")")"; done; done
 
 new:
-	@"$(PYTHON)" "$(WORKSPACE)/tools/scripts/new_lesson.py" "$(WORKSPACE)" "$(KIND)" "$(NAME)" "$(TEMPLATE)"
+	@if [[ -n "$(MODEL_ID)" ]]; then \
+	  [[ "$(KIND)" == projects ]] || { echo 'MODEL_ID requires PROJECT=...' >&2; exit 2; }; \
+	  "$(PYTHON)" "$(MENAGERIE_TOOL)" create "$(NAME)" "$(MODEL_ID)" "$(TEMPLATE)" --scene "$(MENAGERIE_SCENE)"; \
+	else \
+	  "$(PYTHON)" "$(WORKSPACE)/tools/scripts/new_lesson.py" "$(WORKSPACE)" "$(KIND)" "$(NAME)" "$(TEMPLATE)"; \
+	fi
+
+.PHONY: menagerie-setup menagerie-version menagerie-list menagerie-projects menagerie-scenes model-path inspect
+menagerie-setup menagerie-version menagerie-list:
+	@"$(PYTHON)" "$(MENAGERIE_TOOL)" $(patsubst menagerie-%,%,$@)
+
+menagerie-projects:
+	@"$(PYTHON)" "$(MENAGERIE_TOOL)" create-all
+
+menagerie-scenes:
+	@"$(PYTHON)" "$(MENAGERIE_TOOL)" scenes "$(PROJECT_DIR)"
+
+model-path:
+	@bash "$(RUNNER)" model-path "$(KIND)/$(NAME)" "$(MODEL)" "$(MODE)" "$(CSV_FILE)"
+
+inspect:
+	@test -f "$(PROJECT_DIR)/menagerie.json" || { echo 'inspect is available for Menagerie starters' >&2; exit 2; }
+	@bash "$(RUNNER)" run "$(KIND)/$(NAME)" "$(MODEL)" inspect "$(CSV_FILE)"
 
 test:
 	@cmake -S "$(WORKSPACE)" -B "$(WORKSPACE)/build/tests" -DBUILD_SIMULATIONS=OFF -DBUILD_TESTING=ON
 	@cmake --build "$(WORKSPACE)/build/tests" --parallel
 	@ctest --test-dir "$(WORKSPACE)/build/tests" --output-on-failure
 	@"$(PYTHON)" "$(WORKSPACE)/tests/integration/smoke_test.py"
+	@"$(PYTHON)" "$(WORKSPACE)/tests/integration/test_menagerie.py"
 
 test-course:
 	@bash "$(WORKSPACE)/tools/scripts/test_course.sh"
@@ -95,4 +124,9 @@ help:
 	  'make doctor           Check dependency availability' \
 	  'make new PROJECT=my_robot TEMPLATE=03_joint_control  Create project' \
 	  'make new LESSON=my_lesson TEMPLATE=01_free_fall      Create lesson' \
+	  'make menagerie-setup   Clone shared upstream models once' \
+	  'make menagerie-list    List gallery model IDs' \
+	  'make menagerie-projects Create missing gallery projects' \
+	  'make menagerie-scenes / model-path / inspect  Inspect selected model' \
+	  'make new PROJECT=my_robot MODEL_ID=unitree_go2 TEMPLATE=03_joint_control' \
 	  'Overrides: LESSON=... or PROJECT=... MODE=... OUTPUT=... MODEL=... PROFILE=...'

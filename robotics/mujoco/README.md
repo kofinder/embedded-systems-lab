@@ -107,3 +107,7 @@ For Studio, `MUJOCO_STUDIO` may specify the executable path; the launcher runs f
 `make test` compiles and runs C++ controller and telemetry tests with CTest and exercises workspace command integration using mocks. No native MuJoCo installation is needed. `make test-course` runs all supplied numbered lessons and their numerical validators using a real SDK; it returns failure if an acceptance check fails, including the deliberately inaccurate PD case. `make check` only checks XML syntax and root element; semantic model compilation is performed by MuJoCo itself.
 
 The original PD recording is retained in `projects/pendulum/results/pd.csv` and as an immutable test fixture in `tests/fixtures/pendulum_pd.csv`. New recordings may replace the local results file, but not the fixture. Generated results and build outputs are ignored by Git. Use `OUTPUT` to retain separate experiments. See the [command reference](docs/commands.md) for details.
+
+## Menagerie models
+
+33 model-aware project starters are included. Download the upstream models once with `make menagerie-setup`, then run `make studio PROJECT=unitree_go2` or `make inspect PROJECT=unitree_go2`. See [Menagerie integration](docs/menagerie.md) for setup, scene selection, telemetry, licensing and controller limitations. The shared checkout is not included in this archive.
