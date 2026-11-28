@@ -1,0 +1,42 @@
+{
+  "version": 3,
+  "cmakeMinimumRequired": {
+    "major": 3,
+    "minor": 21,
+    "patch": 0
+  },
+  "configurePresets": [
+    {
+      "name": "unit-tests",
+      "displayName": "SDK-independent unit tests",
+      "binaryDir": "${sourceDir}/build/tests",
+      "cacheVariables": {
+        "BUILD_SIMULATIONS": "OFF",
+        "BUILD_TESTING": "ON",
+        "CMAKE_BUILD_TYPE": "Debug"
+      }
+    },
+    {
+      "name": "native-debug",
+      "displayName": "All simulations, native SDK",
+      "binaryDir": "${sourceDir}/build/native-debug",
+      "cacheVariables": {
+        "MUJOCO_PKG": "$env{MUJOCO_HOME}",
+        "CMAKE_BUILD_TYPE": "Debug"
+      }
+    }
+  ],
+  "buildPresets": [
+    { "name": "unit-tests", "configurePreset": "unit-tests" },
+    { "name": "native-debug", "configurePreset": "native-debug" }
+  ],
+  "testPresets": [
+    {
+      "name": "unit-tests",
+      "configurePreset": "unit-tests",
+      "output": {
+        "outputOnFailure": true
+      }
+    }
+  ]
+}

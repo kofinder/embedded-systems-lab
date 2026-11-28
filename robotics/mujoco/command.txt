@@ -1,8 +1,0 @@
-# Run from the mujoco workspace root:
-make new LESSON=my_robot TEMPLATE=pendulum
-cd my_robot
-make studio
-make run
-make record
-make plot
-make analyze

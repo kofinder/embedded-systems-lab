@@ -1,0 +1,6 @@
+add_executable(test_controllers unit/test_controllers.cpp)
+target_link_libraries(test_controllers PRIVATE robotics::controllers)
+add_test(NAME controllers COMMAND test_controllers)
+add_executable(test_telemetry unit/test_telemetry.cpp)
+target_link_libraries(test_telemetry PRIVATE robotics::telemetry)
+add_test(NAME telemetry COMMAND test_telemetry)

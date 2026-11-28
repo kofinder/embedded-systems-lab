@@ -3,3 +3,10 @@
 **/results/*.csv
 **/results/*.tmp
 **/output/
+/artifacts/
+/compile_commands.json
+/cmake-build-*/
+CMakeUserPresets.json
+*.pyc
+.venv/
+*.mjb

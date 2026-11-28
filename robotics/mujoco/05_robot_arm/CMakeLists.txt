@@ -1,7 +1,0 @@
-cmake_minimum_required(VERSION 3.20)
- project(05_robot_arm LANGUAGES CXX)
- set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
- add_subdirectory(../include/simulator simulator-build)
- add_executable(robot_sim src/main.cpp)
- target_link_libraries(robot_sim PRIVATE simulator::simulator)
- target_include_directories(robot_sim PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/include")

@@ -1,12 +1,14 @@
 #pragma once
 #include "helpers.hpp"
+#include <telemetry/CsvWriter.hpp>
 #include <array>
 #include <cmath>
 #include <vector>
 namespace simulator {
 inline int steps(const Simulator& s,double duration) {return static_cast<int>(std::llround(duration/s.m->opt.timestep));}
-inline void telemetry(const char* header) {std::cout<<std::fixed<<std::setprecision(12)<<header<<'\n';}
-template<class... T> void row(T... x) {int i=0; ((std::cout<<(i++?",":"")<<x),...);std::cout<<'\n';}
+// Compatibility helpers for existing lessons; implementation is engine-independent.
+inline void telemetry(const char* header) { robotics::telemetry::write_header(std::cout, header); }
+template<class... T> void row(T... x) { robotics::telemetry::write_row(std::cout, x...); }
 struct Joint {
     int q,v,a;
     Joint(const Simulator& s,const std::string& name):q(s.qadr(name.c_str())),v(s.vadr(name.c_str())),a(s.motor((name+"_motor").c_str())){}
