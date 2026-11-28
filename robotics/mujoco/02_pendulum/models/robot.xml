@@ -1,0 +1,14 @@
+<mujoco model="02_pendulum">
+  <compiler angle="radian"/>
+  <option timestep="0.002" gravity="0 0 -9.81" integrator="RK4"><flag energy="enable"/></option>
+  <worldbody>
+    <light pos="0 0 3"/>
+    <geom name="floor" type="plane" size="3 3 0.1" rgba=".6 .65 .7 1"/>
+    <body name="pendulum" pos="0 0 0.7">
+      <joint name="shoulder" type="hinge" axis="0 1 0" damping="0.2" limited="false"/>
+      <geom name="arm_link" type="capsule" fromto="0 0 0 0 0 -0.55" size="0.045" mass="1" rgba=".2 .45 .9 1"/>
+      <site name="tip" pos="0 0 -0.55" size="0.02" rgba="1 .5 .1 1"/>
+    </body>
+  </worldbody>
+  <keyframe><key name="released" qpos="0.8"/></keyframe>
+</mujoco>

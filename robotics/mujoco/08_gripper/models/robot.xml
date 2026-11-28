@@ -1,0 +1,11 @@
+<mujoco model="gripper">
+ <compiler angle="radian"/>
+ <option timestep=".001" gravity="0 0 -9.81" integrator="implicitfast"/>
+ <default><joint damping="0.1"/><geom rgba="0.25 0.5 0.8 1"/></default>
+ <worldbody><light pos="0 0 4"/><geom name="floor" type="plane" size="5 5 .1" rgba=".7 .7 .7 1"/>
+ <geom name="wall" type="box" pos=".19 0 .35" size=".025 .12 .12" rgba=".5 .5 .5 1"/>
+<geom name="object" type="box" pos=".11 0 .35" size=".055 .055 .055" rgba=".9 .6 .2 1"/>
+<body name="finger" pos="-.15 0 .35"><joint name="finger" type="slide" axis="1 0 0" limited="true" range="0 .25" damping="2"/><geom name="pad" type="box" size=".035 .05 .05" mass=".25"/><site name="pad_touch" type="box" size=".04 .055 .055" rgba="0 1 0 .2"/></body></worldbody>
+ <actuator><motor name="finger_motor" joint="finger" gear="1" ctrllimited="true" ctrlrange="-15 15"/></actuator>
+ <sensor><touch name="touch" site="pad_touch"/></sensor>
+</mujoco>

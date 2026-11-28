@@ -1,0 +1,5 @@
+/build/
+**/__pycache__/
+**/results/*.csv
+**/results/*.tmp
+**/output/
