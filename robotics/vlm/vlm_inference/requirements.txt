@@ -1,0 +1,5 @@
+torch>=2.5
+torchvision
+transformers>=4.51,<5
+Pillow>=10
+huggingface_hub>=0.30

@@ -1,6 +1,0 @@
-{
-  "model_id": "wonik_allegro",
-  "scene": "",
-  "reference_lesson": "03_joint_control",
-  "upstream": "https://github.com/google-deepmind/mujoco_menagerie.git"
-}

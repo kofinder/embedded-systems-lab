@@ -1,0 +1,11 @@
+**/build/
+**/__pycache__/
+*.pyc
+**/model/*
+!**/model/.gitkeep
+
+# Tiny VLM generated data and downloaded models
+**/dataset/*.txt
+**/dataset/*.ppm
+**/model/*.pt
+**/model/pretrained/

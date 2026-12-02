@@ -1,8 +1,0 @@
-outputs/
-__pycache__/
-*.pyc
-build/
-install/
-log/
-.venv/
-.venvs/

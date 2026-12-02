@@ -1,7 +1,0 @@
-# Commands are normalized [0,1]
-MOVE 0.55 0.50
-MOVE 0.70 0.50
-GRIP CLOSE
-MOVE 0.75 0.70
-GRIP OPEN
-STOP

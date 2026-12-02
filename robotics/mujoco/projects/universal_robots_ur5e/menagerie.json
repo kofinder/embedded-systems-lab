@@ -1,6 +1,0 @@
-{
-  "model_id": "universal_robots_ur5e",
-  "scene": "",
-  "reference_lesson": "03_joint_control",
-  "upstream": "https://github.com/google-deepmind/mujoco_menagerie.git"
-}
