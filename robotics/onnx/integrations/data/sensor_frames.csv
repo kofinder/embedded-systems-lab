@@ -1,0 +1,7 @@
+frame,actual_j1_deg,actual_j2_deg,actual_j3_deg,target_j1_deg,target_j2_deg,target_j3_deg
+0,0,0,0,0,0,0
+1,5,-2,4,0,0,0
+2,15,0,-5,0,0,0
+3,20,20,20,10,10,10
+4,nan,0,0,0,0,0
+5,190,0,0,0,0,0
