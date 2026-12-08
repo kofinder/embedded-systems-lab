@@ -1,0 +1,2 @@
+numpy>=1.26,<3
+# MuJoCo is installed by setup.sh using MUJOCO_VERSION (default 3.3.7).

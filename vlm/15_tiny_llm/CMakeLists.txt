@@ -1,0 +1,6 @@
+cmake_minimum_required(VERSION 3.16)
+project(fundamental_lab LANGUAGES CXX)
+add_executable(lab_demo src/main.cpp)
+target_compile_features(lab_demo PRIVATE cxx_std_17)
+target_include_directories(lab_demo PRIVATE ../common)
+target_compile_options(lab_demo PRIVATE -Wall -Wextra -Wpedantic)

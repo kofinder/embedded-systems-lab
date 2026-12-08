@@ -1,0 +1,8 @@
+cmake_minimum_required(VERSION 3.16)
+project(onnx_quantization_lab LANGUAGES CXX)
+set(LAB_NAME quantization)
+include("${CMAKE_CURRENT_LIST_DIR}/../common/project.cmake")
+if(BUILD_TESTING)
+  add_executable(quant_math_test src/test_quant.cpp)
+  add_test(NAME quant_math COMMAND quant_math_test)
+endif()

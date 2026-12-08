@@ -1,0 +1,15 @@
+build*/
+__pycache__/
+*.pyc
+.pio/
+ros_ws/install/
+ros_ws/log/
+*.onnx
+*.pt
+*.npy
+ort_profile_*.json
+weights.txt
+trajectory.csv
+trajectory.png
+fixture_output.png
+detections.png

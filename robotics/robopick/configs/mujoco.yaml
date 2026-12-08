@@ -1,0 +1,6 @@
+# Proposed config schema; v0.3 CLI uses --model and --headless, not this YAML yet.
+model: assets/generated/franka_emika_panda/robopick_scene.xml
+physics:
+  timestep_seconds: 0.002
+viewer:
+  enabled: true

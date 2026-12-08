@@ -1,0 +1,6 @@
+# Install matching CPU torch and torchvision wheels first (README).
+# Ultralytics depends on opencv-python; do not install both GUI and headless wheels.
+ultralytics>=8.3,<9
+opencv-python>=4.8
+torch>=2.6
+torchvision>=0.21

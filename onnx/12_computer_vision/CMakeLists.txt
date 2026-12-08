@@ -1,0 +1,7 @@
+cmake_minimum_required(VERSION 3.16)
+project(onnx_computer_vision_lab LANGUAGES CXX)
+set(LAB_NAME computer_vision)
+include("${CMAKE_CURRENT_LIST_DIR}/../common/project.cmake")
+find_package(OpenCV 4 REQUIRED COMPONENTS core imgproc imgcodecs)
+target_include_directories(${LAB_TARGET} PRIVATE ${OpenCV_INCLUDE_DIRS})
+target_link_libraries(${LAB_TARGET} PRIVATE ${OpenCV_LIBS})

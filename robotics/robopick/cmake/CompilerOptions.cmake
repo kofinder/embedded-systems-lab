@@ -1,0 +1,7 @@
+if(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
+    foreach(target robopick_robot robopick_mujoco robopick simulation_test robot_contract_test robot_adapter_test)
+        if(TARGET ${target})
+            target_compile_options(${target} PRIVATE -Wall -Wextra -Wpedantic)
+        endif()
+    endforeach()
+endif()

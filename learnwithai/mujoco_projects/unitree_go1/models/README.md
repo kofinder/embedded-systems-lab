@@ -1,0 +1,1 @@
+Models are resolved in place from the shared checkout using ../menagerie.json. Do not copy only scene.xml; assets and includes are required. Store custom models here if needed and pass MODEL=models/scene.xml.

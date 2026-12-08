@@ -1,0 +1,5 @@
+# Install a matching CPU torch/torchvision pair first; see README.
+torch>=2.6
+torchvision>=0.21
+onnxscript>=0.3
+opencv-python-headless>=4.8

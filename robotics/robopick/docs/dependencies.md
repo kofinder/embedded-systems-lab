@@ -1,0 +1,7 @@
+# Dependencies
+
+Shared workspace paths are configurable through Make variables. `WORKSPACE_ROOT`, `VENVS_DIR`, `THIRD_PARTY_DIR`, `MUJOCO_VENV`, `MUJOCO_VERSION`, `MUJOCO_ROOT`, `MENAGERIE`, and `PYTHON` may be overridden. Run Make with the same overrides for setup, build and tests. `make info` prints the resolved paths. `PYTHON` overrides must point to an existing executable with compatible MuJoCo and NumPy; setup validates but does not install into a custom interpreter. `make setup VIEWER=OFF` skips the GLFW/OpenGL development packages.
+
+Current: `.venvs/mujoco` supplies Python MuJoCo and NumPy; `third_party/mujoco-<version>` supplies native headers/library; `third_party/mujoco_menagerie` supplies external assets. Existing environments/checkouts are not upgraded automatically. If a shared Python environment lacks dependencies, repair it explicitly. Setup uses Linux GitHub release archives and Ubuntu packages; no checksummed lockfile is provided yet. Generated model snapshots are local and record revision provenance, but the initial clone follows upstream HEAD, not a pinned commit.
+
+Future: ONNX Runtime under `third_party/onnxruntime`, optional llama.cpp, and system ROS 2. A project-specific environment `.venvs/robopick` can be added for integrated training if the existing environments do not provide a compatible package set. ROS 2 Python adapters must use a compatible interpreter with `rclpy`. No ROS 2 or AI packages are installed by the current setup. Pin versions when those modules are added.

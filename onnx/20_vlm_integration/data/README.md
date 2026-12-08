@@ -1,0 +1,2 @@
+# Sample image
+`sample.png`: NASA astronaut photograph, from scikit-image's `data.astronaut()` sample (public domain per its documentation). Source: https://scikit-image.org/docs/stable/api/skimage.data.html#skimage.data.astronaut ; original: https://flic.kr/p/r9qvLn . The PNG is a lossless encoding of the sample pixels. No identity recognition is intended. Use your own images for further experiments.

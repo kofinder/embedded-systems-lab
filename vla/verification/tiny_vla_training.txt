@@ -1,0 +1,10 @@
+epoch=  0 loss=0.24670833
+epoch=100 loss=0.00000485
+epoch=200 loss=0.00000000
+epoch=300 loss=0.00000000
+epoch=400 loss=0.00000000
+held-out MSE=0.00000000
+pick red: reached target at step 6, state=[0.85714287 0.71428573]
+pick blue: reached target at step 2, state=[0.14285704 0.2857143 ]
+pick red: reached target at step 6
+pick blue: reached target at step 2

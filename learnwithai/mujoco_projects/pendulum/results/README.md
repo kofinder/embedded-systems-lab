@@ -1,0 +1,1 @@
+`pd.csv` is the original recorded data supplied in the workspace ZIP (160 samples, three decimal places). `make record` replaces it with a fresh full-rate simulation. Copy it or use OUTPUT=baseline.csv to retain experiments.

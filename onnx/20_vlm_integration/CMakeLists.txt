@@ -1,0 +1,8 @@
+cmake_minimum_required(VERSION 3.16)
+project(onnx_vlm_lab LANGUAGES CXX)
+set(LAB_NAME vlm_integration)
+include("${CMAKE_CURRENT_LIST_DIR}/../common/project.cmake")
+if(BUILD_TESTING)
+    add_executable(vlm_similarity_test src/test_similarity.cpp)
+    add_test(NAME vlm_similarity_math COMMAND vlm_similarity_test)
+endif()

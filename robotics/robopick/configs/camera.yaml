@@ -1,0 +1,6 @@
+# Descriptive v0.3 configuration; the actual camera is defined in workcell.xml.
+name: overview_rgb
+width: 640
+height: 480
+channels: 3
+encoding: rgb8

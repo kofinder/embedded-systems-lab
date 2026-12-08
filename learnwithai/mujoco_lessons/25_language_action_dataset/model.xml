@@ -1,0 +1,54 @@
+<mujoco model="fixed_base_humanoid_toy">
+  <compiler angle="radian"/>
+  <option timestep="0.002" gravity="0 0 -9.81"/>
+  <worldbody>
+    <light pos="0 0 4"/>
+    <geom name="ground" type="plane" size="4 4 0.1"/>
+    <body name="torso" pos="0 0 1.55">
+      <geom name="chest" type="box" size="0.17 0.10 0.25" rgba="0.25 0.35 0.7 1"/>
+      <geom name="head" type="sphere" pos="0 0 0.35" size="0.10" rgba="0.9 0.75 0.5 1"/>
+      <body name="left_upper_arm" pos="0 0.22 0.18">
+        <joint name="left_shoulder" type="hinge" axis="0 1 0" range="-1.5 1.5" limited="true" damping="0.2"/>
+        <geom type="capsule" fromto="0 0 0 0 0 -0.30" size="0.04" mass="0.5" rgba="0.15 0.6 0.85 1"/>
+        <body name="left_forearm" pos="0 0 -0.30">
+          <joint name="left_elbow" type="hinge" axis="0 1 0" range="-1.5 1.5" limited="true" damping="0.2"/>
+          <geom type="capsule" fromto="0 0 0 0 0 -0.25" size="0.035" mass="0.3"/>
+        </body>
+      </body>
+      <body name="right_upper_arm" pos="0 -0.22 0.18">
+        <joint name="right_shoulder" type="hinge" axis="0 1 0" range="-1.5 1.5" limited="true" damping="0.2"/>
+        <geom type="capsule" fromto="0 0 0 0 0 -0.30" size="0.04" mass="0.5" rgba="0.15 0.6 0.85 1"/>
+        <body name="right_forearm" pos="0 0 -0.30">
+          <joint name="right_elbow" type="hinge" axis="0 1 0" range="-1.5 1.5" limited="true" damping="0.2"/>
+          <geom type="capsule" fromto="0 0 0 0 0 -0.25" size="0.035" mass="0.3"/>
+        </body>
+      </body>
+      <body name="left_thigh" pos="0 0.12 -0.27">
+        <joint name="left_hip" type="hinge" axis="0 1 0" range="-1.2 1.2" limited="true" damping="0.3"/>
+        <geom type="capsule" fromto="0 0 0 0 0 -0.42" size="0.06" mass="1.0" rgba="0.2 0.55 0.9 1"/>
+        <body name="left_shin" pos="0 0 -0.42">
+          <joint name="left_knee" type="hinge" axis="0 1 0" range="-1.2 1.2" limited="true" damping="0.3"/>
+          <geom type="capsule" fromto="0 0 0 0 0 -0.42" size="0.05" mass="0.7"/>
+        </body>
+      </body>
+      <body name="right_thigh" pos="0 -0.12 -0.27">
+        <joint name="right_hip" type="hinge" axis="0 1 0" range="-1.2 1.2" limited="true" damping="0.3"/>
+        <geom type="capsule" fromto="0 0 0 0 0 -0.42" size="0.06" mass="1.0" rgba="0.2 0.55 0.9 1"/>
+        <body name="right_shin" pos="0 0 -0.42">
+          <joint name="right_knee" type="hinge" axis="0 1 0" range="-1.2 1.2" limited="true" damping="0.3"/>
+          <geom type="capsule" fromto="0 0 0 0 0 -0.42" size="0.05" mass="0.7"/>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+  <actuator>
+    <motor name="left_shoulder_motor" joint="left_shoulder" ctrllimited="true" ctrlrange="-40 40"/>
+    <motor name="left_elbow_motor" joint="left_elbow" ctrllimited="true" ctrlrange="-40 40"/>
+    <motor name="right_shoulder_motor" joint="right_shoulder" ctrllimited="true" ctrlrange="-40 40"/>
+    <motor name="right_elbow_motor" joint="right_elbow" ctrllimited="true" ctrlrange="-40 40"/>
+    <motor name="left_hip_motor" joint="left_hip" ctrllimited="true" ctrlrange="-40 40"/>
+    <motor name="left_knee_motor" joint="left_knee" ctrllimited="true" ctrlrange="-40 40"/>
+    <motor name="right_hip_motor" joint="right_hip" ctrllimited="true" ctrlrange="-40 40"/>
+    <motor name="right_knee_motor" joint="right_knee" ctrllimited="true" ctrlrange="-40 40"/>
+  </actuator>
+</mujoco>
