@@ -1,8 +1,15 @@
 #include <Arduino.h>
 
-// Lesson 09: if statements and state-based behavior
-// We will implement this lesson together.
+
 void setup() {
+    Serial.begin(9600);
+
+    for(int i = 0; i < 10; i++) {
+        Serial.print("Iteration: ");
+        Serial.println(i);
+    }
+
+    Serial.println("For loop completed");
 }
 
 void loop() {

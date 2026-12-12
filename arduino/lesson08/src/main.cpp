@@ -1,8 +1,28 @@
 #include <Arduino.h>
 
-// Lesson 08: Variables, types, and constants on an 8-bit MCU
-// We will implement this lesson together.
+
 void setup() {
+    Serial.begin(9600);
+
+
+    char command = 'P';
+
+    switch (command) {
+        case 'P':
+            Serial.println("Command: Print");
+            break;
+        case 'S':
+            Serial.println("Command: Save");
+            break;
+        case 'L':
+            Serial.println("Command: Load");
+            break;
+        default:
+            Serial.println("Unknown command");
+            break;
+    }
+
+    Serial.println("Switch statement completed");
 }
 
 void loop() {
