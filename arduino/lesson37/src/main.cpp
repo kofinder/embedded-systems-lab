@@ -1,0 +1,26 @@
+#include <Arduino.h>
+#include <Wire.h>
+
+void setup() {
+    Serial.begin(9600);
+    Wire.begin();
+    Serial.println("Scanning I2C addresses 1..126");
+
+    uint8_t found = 0;
+    for (uint8_t address = 1; address < 127; ++address) {
+        Wire.beginTransmission(address);
+        uint8_t result = Wire.endTransmission();
+        if (result == 0) {
+            Serial.print("I2C device found at 0x");
+            Serial.println(address, HEX);
+            ++found;
+        }
+    }
+
+    if (found == 0) {
+        Serial.println("No responding I2C devices found.");
+    }
+}
+
+void loop() {
+}
